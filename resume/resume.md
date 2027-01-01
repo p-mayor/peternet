@@ -6,9 +6,8 @@ Email: [peter@petermayor.net](mailto:peter@petermayor.net)  |  LinkedIn: [linked
 ### **EXPERIENCE**
 
 **Anchorage Digital** — Member of Technical Staff | *2026 – Present*
-- Build new features for a web app on the cross-functional Atlas team using Next.js, Jotai, and GraphQL.
-- Contribute to internal AI development tooling.
-- Use frontier AI models in day-to-day development through an agentic software development lifecycle (SDLC) workflow.
+- Ship Next.js, Jotai, and GraphQL features on the cross-functional Atlas team through an agentic software development lifecycle (SDLC), working with frontier AI models day to day.
+- Contribute to internal tooling that manages AI agents across the development workflow.
 - Refactor legacy code to modern standards, making it extensible and reusable for agentic workflows.
 
 **Aviron Software** — Senior Frontend Software Consultant  

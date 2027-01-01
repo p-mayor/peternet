@@ -6,6 +6,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section headings clear of the fixed top bar (sidebar takes over at lg) */
+@media (max-width: 1023.98px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
 body {
   font-family: 'Open Sans', sans-serif;
 }

@@ -13,6 +13,18 @@ const chrome =
 const output = join(root, 'public/PGMresume.pdf');
 
 const markdown = readFileSync(join(root, 'resume/resume.md'), 'utf8');
+// "### Role | dates" puts the dates in their own right-aligned column.
+marked.use({
+  renderer: {
+    heading({ tokens, depth }) {
+      const html = this.parser.parseInline(tokens);
+      const split = depth > 2 ? html.lastIndexOf(' | ') : -1;
+      if (split === -1) return `<h${depth}>${html}</h${depth}>\n`;
+      return `<h${depth}><span>${html.slice(0, split)}</span> <span class="dates">${html.slice(split + 3)}</span></h${depth}>\n`;
+    },
+  },
+});
+
 const css = readFileSync(join(root, 'resume/resume.css'), 'utf8');
 const html = `<!doctype html>
 <html lang="en">

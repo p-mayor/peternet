@@ -20,6 +20,7 @@ Personal portfolio website at petermayor.net built with Astro and Tailwind CSS. 
 - `src/pages/index.astro` - Main page composing all sections
 - `src/layouts/Layout.astro` - Base HTML layout with meta tags and fonts
 - `src/components/` - Astro components for each section
+  - `Background.astro` - Decorative gradient and contour lines
   - `Nav.astro` - Sidebar navigation with scroll-spy
   - `About.astro` - About section with bio and social links
   - `Projects.astro` - Projects grid using ProjectCard
@@ -38,10 +39,11 @@ Personal portfolio website at petermayor.net built with Astro and Tailwind CSS. 
 
 ### Color Theme (tailwind.config.mjs)
 
-- Primary: #1561b2 (blue)
-- Secondary: #868e96
-- Background: #e4c8ac (warm tan)
-- Accent: #de9b5a
+- Background: #f3e7d8 (light sand), deep: #eddcc6
+- Navy: #173a5e (sidebar)
+- Primary: #1d4e7e (links, tags)
+- Ink: #2b2622 (text), muted: #5f544a (secondary text, icons)
+- Accent: #984818 (terracotta), light: #e9b27c (on navy only)
 
 ### Deployment
 

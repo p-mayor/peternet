@@ -1,0 +1,49 @@
+---
+// Decorative page background: a soft gradient plus faint contour lines.
+// The lines are generated at build time, so no script runs in the browser.
+const center = { x: 560, y: 330 };
+const pointsPerRing = 28;
+
+function ring(radius: number) {
+  const points = Array.from({ length: pointsPerRing }, (_, i) => {
+    const angle = (i / pointsPerRing) * Math.PI * 2;
+    const wobble =
+      1 +
+      0.14 * Math.sin(2 * angle + 0.6 + radius * 0.0016) +
+      0.07 * Math.sin(3 * angle + 2.1 - radius * 0.0022) +
+      0.035 * Math.sin(5 * angle + radius * 0.003);
+    return [
+      center.x + Math.cos(angle) * radius * wobble,
+      center.y + Math.sin(angle) * radius * wobble * 1.15,
+    ];
+  });
+  // Smooth closed curve: each point is a control, each midpoint is on the line.
+  const mid = (i: number) => {
+    const [ax, ay] = points[i % pointsPerRing];
+    const [bx, by] = points[(i + 1) % pointsPerRing];
+    return `${Math.round((ax + bx) / 2)} ${Math.round((ay + by) / 2)}`;
+  };
+  const curves = points.map(
+    (_, i) => {
+      const [x, y] = points[(i + 1) % pointsPerRing];
+      return `Q${Math.round(x)} ${Math.round(y)} ${mid(i + 1)}`;
+    }
+  );
+  return `M${mid(0)}${curves.join('')}Z`;
+}
+
+const path = Array.from({ length: 15 }, (_, i) => ring(45 + i * 44)).join('');
+---
+
+<div class="page-background" aria-hidden="true">
+  <svg
+    class="contours"
+    viewBox="0 0 800 900"
+    preserveAspectRatio="xMaxYMid slice"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+  >
+    <path d={path}></path>
+  </svg>
+</div>

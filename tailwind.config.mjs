@@ -4,10 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#1561b2',
-        secondary: '#868e96',
-        background: '#e4c8ac',
-        accent: '#de9b5a',
+        background: { DEFAULT: '#f3e7d8', deep: '#eddcc6' },
+        navy: '#173a5e',
+        primary: '#1d4e7e',
+        ink: '#2b2622',
+        muted: '#5f544a',
+        accent: { DEFAULT: '#984818', light: '#e9b27c' },
       },
       fontFamily: {
         heading: ['"Saira Extra Condensed"', 'sans-serif'],

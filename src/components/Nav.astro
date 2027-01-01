@@ -9,29 +9,25 @@ const navItems = [
 ---
 
 <nav
-  class="fixed top-0 left-0 right-0 z-50 flex flex-col bg-primary lg:right-auto lg:h-screen lg:w-64"
+  class="fixed top-0 left-0 right-0 z-50 flex flex-col bg-navy lg:right-auto lg:h-screen lg:w-64"
   id="sideNav"
   aria-label="Main navigation"
 >
   <div class="flex items-center justify-between p-4 lg:flex-col lg:pt-8">
     <a
       href="#page-top"
-      class="text-white text-xl font-heading lg:hidden focus:outline-2 focus:outline-offset-2 focus:outline-white"
+      class="text-white text-xl font-heading lg:hidden focus:outline-white"
     >
       PeterMayor.net
     </a>
     <a
       href="#page-top"
-      class="hidden lg:block focus:outline-2 focus:outline-offset-2 focus:outline-white rounded"
+      class="hidden lg:block mt-4 mb-6 text-white text-4xl font-heading font-bold uppercase focus:outline-white rounded"
     >
-      <img
-        src="/img/prof_comp.jpg"
-        alt="Peter Mayor, senior developer"
-        class="w-40 h-40 rounded mx-auto mt-4 mb-4 object-cover"
-      />
+      Peter Mayor
     </a>
     <button
-      class="lg:hidden text-white p-2 focus:outline-2 focus:outline-offset-2 focus:outline-white rounded"
+      class="lg:hidden text-white p-2 focus:outline-white rounded"
       type="button"
       aria-label="Toggle navigation menu"
       aria-expanded="false"
@@ -48,14 +44,14 @@ const navItems = [
     </button>
   </div>
 
-  <div class="hidden lg:flex flex-col flex-grow items-center" id="navMenu" role="menu">
+  <div class="hidden lg:flex flex-col flex-grow items-center pb-6 lg:pb-0" id="navMenu" role="menu">
     <ul class="flex flex-col items-center">
       {
         navItems.map((item) => (
           <li role="none">
             <a
               href={item.href}
-              class="nav-link block py-3 text-white/90 hover:text-white focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-white transition-colors font-heading text-lg uppercase tracking-wider"
+              class="nav-link block py-3 text-white/90 hover:text-white focus:text-white focus:outline-white transition-colors font-heading text-lg uppercase tracking-wider"
               role="menuitem"
             >
               {item.label}
@@ -66,7 +62,7 @@ const navItems = [
       <li class="mt-4" role="none">
         <a
           href="/PGMresume.pdf"
-          class="inline-block px-4 py-2 bg-secondary text-white rounded hover:bg-secondary/80 focus:outline-2 focus:outline-offset-2 focus:outline-white transition-colors text-sm"
+          class="inline-block px-4 py-2 bg-accent-light text-navy font-semibold rounded hover:bg-white focus:bg-white focus:outline-white transition-colors text-sm"
           role="menuitem"
         >
           resume.pdf<span class="sr-only"> (PDF document)</span>
@@ -108,22 +104,25 @@ const navItems = [
   const navLinks = document.querySelectorAll('.nav-link');
 
   function updateActiveLink() {
-    const scrollY = window.scrollY;
+    // The last section may be too short to reach the top, so select it at the page end.
+    const atPageEnd =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let activeId = sections[0]?.id;
 
-    sections.forEach((section) => {
-      const sectionHeight = section.offsetHeight;
-      const sectionTop = (section as HTMLElement).offsetTop - 100;
-      const sectionId = section.getAttribute('id');
+    sections.forEach((section, index) => {
+      const reached = (section as HTMLElement).offsetTop - 100 <= window.scrollY;
+      if (reached || (atPageEnd && index === sections.length - 1)) {
+        activeId = section.id;
+      }
+    });
 
-      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-        navLinks.forEach((link) => {
-          link.classList.remove('active', 'text-white');
-          link.classList.add('text-white/90');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active', 'text-white');
-            link.classList.remove('text-white/90');
-          }
-        });
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
       }
     });
   }

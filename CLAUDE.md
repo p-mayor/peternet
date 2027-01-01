@@ -11,6 +11,7 @@ Personal portfolio website at petermayor.net built with Astro and Tailwind CSS. 
 - `npm run dev` - Development server with hot reload
 - `npm run build` - Production build to `dist/`
 - `npm run preview` - Preview production build locally
+- `npm run resume` - Regenerate `public/PGMresume.pdf` from `resume/resume.md` (run locally, needs Chrome; commit the PDF)
 
 ## Architecture
 
@@ -32,6 +33,8 @@ Personal portfolio website at petermayor.net built with Astro and Tailwind CSS. 
   - `education.json` - Education entries
 - `src/styles/global.css` - Tailwind imports and custom styles
 - `public/` - Static assets (images, resume PDF)
+- `resume/` - Resume source (`resume.md`) and print styles (`resume.css`)
+- `scripts/build-resume.mjs` - Renders the resume PDF; do not edit the PDF directly
 
 ### Color Theme (tailwind.config.mjs)
 

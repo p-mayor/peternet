@@ -1,12 +1,12 @@
 @page {
   size: Letter;
-  margin: 0.6in 0.7in;
+  margin: 0.5in 0.7in;
 }
 
 body {
   margin: 0;
   color: #000;
-  font: 10.5pt/1.45 -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font: 10pt/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif;
 }
 
 a {
@@ -15,7 +15,7 @@ a {
 }
 
 h3 {
-  margin: 0 0 8pt;
+  margin: 0 0 6pt;
   font-size: 12.5pt;
   break-after: avoid;
 }
@@ -25,7 +25,7 @@ p {
 }
 
 ul {
-  margin: 0 0 9pt;
+  margin: 0 0 7pt;
   padding-left: 20pt;
 }
 
@@ -38,7 +38,7 @@ li p {
 }
 
 hr {
-  margin: 10pt 0;
+  margin: 8pt 0;
   border: 0;
   border-top: 1.5pt solid #000;
 }

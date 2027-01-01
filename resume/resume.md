@@ -9,7 +9,6 @@ Email: [peter@petermayor.net](mailto:peter@petermayor.net)  |  LinkedIn: [linked
 - Build new features for a web app on the cross-functional Atlas team using Next.js, Jotai, and GraphQL.
 - Contribute to internal AI development tooling.
 - Use frontier AI models in day-to-day development through an agentic software development lifecycle (SDLC) workflow.
-- Reduced frontend test time in CI.
 - Refactor legacy code to modern standards, making it extensible and reusable for agentic workflows.
 
 **Aviron Software** — Senior Frontend Software Consultant  
